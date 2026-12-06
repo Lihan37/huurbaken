@@ -106,10 +106,11 @@ npm test
 
 Playwright launches `next start`, so build first. Tests cover both languages and every page, equivalent-page language switching, HTML language, canonical metadata, 360/768/1024/1440/1920px layouts, mobile menu/Escape, keyboard FAQ/skip link, client/server validation, honeypot, request limits, honest missing-storage errors, 404s, SEO files, brand assets and axe WCAG A/AA checks. Screenshots are generated in ignored `test-results/`; the local HTML report is `playwright-report/index.html`.
 
-The persistence test skips when credentials are absent. To exercise a disposable Supabase project, load the server variables into the test process (Next.js reads `.env.local` for its server; Playwright uses the shell environment), then run the persistence test. It submits only synthetic information, confirms the stored row and deletes it afterward. Be mindful of the five-attempt limit.
+Playwright automatically loads `.env.local` when present. Three real-persistence tests skip when credentials are absent, including in GitHub CI, where production secrets are intentionally not configured. With credentials available, the tests exercise the API and both Dutch/English forms against real Supabase, verify the rows, and remove only the synthetic records they created. Be mindful of the five-attempt limit when repeating these tests. Four additional checks run the real application against an isolated failure-injection backend: failed inserts and rate-limit failures must never produce success, and denied requests must never reach the insert.
 
 ```sh
-npm test -- --grep "configured Supabase"
+npm test -- tests/persistence.spec.ts
+npm test -- tests/storage-failure.spec.ts
 ```
 
 Automated accessibility checks supplement manual review; they do not certify full accessibility. Chromium checks are included; cross-browser and assistive technology review should accompany a real launch.
@@ -123,7 +124,7 @@ Automated accessibility checks supplement manual review; they do not certify ful
 5. Deploy. Verify the actual HTTPS URL, both languages, metadata, mobile menu and one synthetic lead in Supabase. Remove the test lead afterward.
 6. Point `NEXT_PUBLIC_SITE_URL` to the final production origin and redeploy, so canonicals, sitemap and social URLs agree.
 
-The website is deployed at https://huurbaken-three.vercel.app. The private source repository is https://github.com/Lihan37/huurbaken. Production origin and rate-limit secret are configured in Vercel. Supabase connection and successful live lead persistence remain pending; the form clearly reports unavailable storage until configured.
+The website is deployed at https://huurbaken-three.vercel.app. The private source repository is https://github.com/Lihan37/huurbaken and is connected to Vercel. Supabase project `huurbaken` (`limlamxnuponiyyanfpq`) runs in Frankfurt (`eu-central-1`) under Lihan’s Org using its free-plan defaults. All four environment variables are configured locally and for Vercel production. Both live language forms have been submitted successfully and their rows verified in Supabase. Two clearly labeled synthetic live-verification records are retained for review; no existing data was deleted.
 
 ## Media provenance
 
@@ -140,4 +141,4 @@ Source URL format: `https://images.unsplash.com/{identifier}`. The [Unsplash lic
 
 ## Current status and remaining steps
 
-See `TEST-RESULTS.md` for the verified local results and limits. The complete source and assets are implemented, and the marketing site is live on Vercel. To activate persistent submissions, finish configuring Supabase and verify a synthetic lead. Real business use also requires replacing the fictional company context and finalizing the privacy information.
+See `TEST-RESULTS.md` for the verified local and live results. The website and persistent lead form are live. Production environment values are private and `.env.local` remains ignored by Git. Preview deployments intentionally require their own storage configuration. Before real business use, replace the fictional company context and finalize the privacy information.

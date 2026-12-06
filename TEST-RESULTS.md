@@ -1,38 +1,63 @@
 # Verification report
 
-Verified locally on 6 December 2026 using Windows, Node.js 22 and Chromium, against the production Next.js server.
+Verified on 6 December 2026 using Node.js 22 and Chromium, against the local production server and the public HTTPS deployment.
 
-| Check                                | Result                                                                                                                                    |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript (`npm run typecheck`)     | Passed                                                                                                                                    |
-| ESLint (`npm run lint`)              | Passed, no warnings                                                                                                                       |
-| Production build (`npm run build`)   | Passed                                                                                                                                    |
-| Playwright (`npm test`)              | 21 passed; 1 conditional live-storage test skipped                                                                                        |
-| Responsive layouts                   | No horizontal overflow at 360, 768, 1024, 1440 and 1920px                                                                                 |
-| Desktop and mobile visual inspection | Completed using generated screenshots                                                                                                     |
-| Dutch / English navigation           | All 12 localized pages and equivalent-page switches passed                                                                                |
-| Metadata                             | Document language, canonical URLs, hreflang generation, sitemap and robots implemented; canonical/document language browser checks passed |
-| Keyboard interaction                 | Skip link, FAQ, mobile menu, Escape and focus restoration passed                                                                          |
-| Forms                                | Required fields, malformed email/phone, consent and localized errors passed                                                               |
-| Server validation                    | Invalid, cross-origin, oversized and honeypot requests rejected                                                                           |
-| Missing storage                      | Valid request returns 503; translated notice shown; no false success                                                                      |
-| Accessibility                        | Axe WCAG 2 A/AA and 2.1 AA checks passed on 8 page/language combinations                                                                  |
-| Assets and missing pages             | SVG logos, both favicons, social image and actual HTTP 404 checked                                                                        |
-| Dependency audit                     | 0 vulnerabilities reported during installation                                                                                            |
+## Supabase
 
-## Persistence status
+- Project: **huurbaken** (`limlamxnuponiyyanfpq`), healthy, Frankfurt (`eu-central-1`).
+- Organization: **Lihan’s Org**, created using its free-plan defaults. No paid size or upgrade was selected.
+- The organization’s projects were listed before creation; no existing huurbaken project existed. No duplicate Supabase or Vercel project was created.
+- The new database had neither target table. Existing `supabase/schema.sql` was applied inside a transaction.
+- `leads` and `lead_rate_limits` both exist and have RLS enabled.
+- Anonymous and authenticated roles lack SELECT and INSERT privileges on both tables.
+- `claim_lead_attempt` is a security-definer function with `search_path=public`. Only the server role has execution access; anonymous and authenticated execution is denied.
+- A rate-limit verification transaction allowed attempts 1–5 and denied attempt 6, then rolled back the entire test.
 
-The complete server-side Supabase integration, database schema, row-level security and database-backed rate-limit function are included. No Supabase URL, service-role key or rate-limit secret was supplied. Therefore actual database insertion and rate-limit enforcement have **not** been verified against a live database. The conditional integration test is present and skips explicitly; it is not counted as a pass. No mock database result is reported as real persistence.
+## Environment and credential handling
 
-## Deployment status
+All four expected variables are configured in ignored `.env.local`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `RATE_LIMIT_SECRET`.
 
-The website is deployed at https://huurbaken-three.vercel.app. All 12 localized pages returned HTTP 200 over public HTTPS with the correct document language and canonical URLs. The sitemap, robots, actual HTTP 404 and honest HTTP 503 for unconfigured storage were also verified. Source is pushed to the private repository https://github.com/Lihan37/huurbaken, which is connected to Vercel for future deployments. The production origin and rate-limit secret are configured. Supabase access and setup remain pending.
+The existing Vercel project has the canonical origin and sensitive production credentials configured. Secret values were passed privately to the CLI, never printed or committed. The actual service-role value was checked against all tracked files and `.next/static` browser assets: no match was found. Preview environments do not receive production database credentials automatically.
 
-## Remaining setup
+## Tests
 
-1. Connect the Supabase integration with access to Lihan's Org so a new `huurbaken` project can be created.
-2. Apply `supabase/schema.sql` to that project and configure the server-only Supabase URL and service-role key in local and Vercel environments.
-3. Run the conditional persistence test, redeploy with storage configured, then submit a synthetic lead through the public HTTPS form. Confirm the stored row and remove the test data.
-4. Before genuine business use, replace the fictional identity and finalize the responsible entity, privacy contact, retention policy and required business information.
+| Check                                                          | Result                                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| TypeScript                                                     | Passed                                                                   |
+| ESLint                                                         | Passed                                                                   |
+| Production build                                               | Passed locally and on Vercel                                             |
+| Existing navigation, responsive, form and accessibility checks | 21 passed                                                                |
+| Real Supabase API persistence                                  | Passed                                                                   |
+| Real Supabase browser persistence                              | Dutch and English passed                                                 |
+| Failed database inserts                                        | Dutch and English showed errors, retained input and never showed success |
+| Failed rate-limit RPC                                          | HTTP 503, no insert attempted                                            |
+| Rate-limited request                                           | HTTP 429, no insert attempted                                            |
+| Total distinct local browser checks                            | 28 passed across the main run and focused failure-test rerun             |
+| Responsive layouts                                             | No horizontal overflow at 360, 768, 1024, 1440 and 1920px                |
+| Accessibility                                                  | Axe WCAG 2 A/AA and 2.1 AA checks passed on 8 page/language combinations |
 
-Cross-browser, screen-reader and real-device testing have not been performed. No real business claims, employees, registration details or acquisitions are presented. See README.md for the brand palette, font licensing, image provenance and detailed deployment commands.
+The failure checks use the actual Next.js endpoint and form against an isolated HTTP backend that injects database failures. They do not change production credentials, take the live database offline, or represent a mock success as actual persistence.
+
+Playwright loads local environment values automatically. In CI without production credentials, the three real-persistence tests explicitly skip; all remaining checks run. Test cleanup targets only unique synthetic records created by that test, never existing data.
+
+## Live website
+
+https://huurbaken-three.vercel.app
+
+- Both `/nl/contact` and `/en/contact` were exercised through Chromium against the public HTTPS origin.
+- Both POST requests returned HTTP 201 and `{ok:true}`.
+- Both displayed the correct translated success confirmation.
+- Both resulting records were read back from Supabase, verifying the language, privacy consent, preferred contact method, size and unit count.
+- Two new records named `Live verification NL …` and `Live verification EN …` are retained for inspection. They contain only synthetic information and are explicitly labeled as deployment verification.
+- All 12 localized pages returned HTTP 200 with the correct document language and canonical URLs.
+- Sitemap and robots use the real HTTPS origin; a nonexistent route returned HTTP 404.
+
+No existing lead or other project data was deleted. The website remains a fictional hiring-challenge company and does not promise real purchases or follow-up.
+
+## GitHub and deployment
+
+Source repository: https://github.com/Lihan37/huurbaken (private). The existing Vercel project is connected to its master branch. Changes are committed and pushed normally, without force-pushing. Deployment revision and CI state are checked before handoff.
+
+## Remaining limitations
+
+No infrastructure blocker remains after successful live persistence verification. No cross-browser, screen-reader or real-device certification is claimed. Before genuine business use, replace the fictional identity and finalize the responsible entity, privacy contact, retention policy and applicable business information.
