@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { randomInt } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 for (const locale of ["nl", "en"] as const) {
   test(`${locale}: browser submission is persisted in real Supabase`, async ({
@@ -17,6 +18,11 @@ for (const locale of ["nl", "en"] as const) {
     );
     const name = `Browser verification ${locale} ${Date.now()}`;
     try {
+      // Simulate distinct proxy addresses on localhost so repeat verification
+      // does not consume an earlier test run's production rate-limit bucket.
+      await page.setExtraHTTPHeaders({
+        "x-real-ip": `127.1.${randomInt(0, 256)}.${randomInt(1, 255)}`,
+      });
       await page.goto(`/${locale}/contact`);
       await expect(page.locator(".config-notice")).toHaveCount(0);
       await page.locator("#name").fill(name);

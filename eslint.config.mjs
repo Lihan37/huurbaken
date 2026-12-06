@@ -5,6 +5,7 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
+    ".vercel/**",
     ".next/**",
     "next-env.d.ts",
     "playwright-report/**",

@@ -38,9 +38,9 @@ export function Header({ locale, page }: { locale: Locale; page: Page }) {
             <Image
               src="/brand/logo.svg"
               alt="HUURBAKEN"
-              width={240}
-              height={40}
-              priority
+              width={235}
+              height={48}
+              loading="eager"
             />
           </Link>
           <nav
@@ -81,7 +81,7 @@ export function Header({ locale, page }: { locale: Locale; page: Page }) {
               className="button primary header-cta"
               href={href(locale, "contact")}
             >
-              {d.assess}
+              {d.headerAssess}
             </Link>
             <button
               className="menu-toggle"

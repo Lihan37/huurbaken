@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import { createClient } from "@supabase/supabase-js";
+import { randomInt } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 const paths = {
   nl: [
@@ -74,7 +76,7 @@ for (const locale of ["nl", "en"] as const) {
 for (const width of [360, 768, 1024, 1440, 1920]) {
   test(`responsive layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
-    for (const route of ["/nl", "/en", "/en/contact", "/nl/vastgoed"]) {
+    for (const route of [...paths.nl, ...paths.en]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       expect(
@@ -194,9 +196,13 @@ test("404, default Dutch, sitemap, robots and brand assets", async ({
     "/robots.txt",
     "/brand/logo.svg",
     "/brand/logo-light.svg",
+    "/brand/mark.svg",
+    "/brand/mark-light.svg",
     "/favicon.svg",
     "/favicon.ico",
     "/opengraph-image.png",
+    "/opengraph-image-nl.png",
+    "/apple-touch-icon.png",
   ]) {
     expect((await request.get(route)).status()).toBe(200);
   }
@@ -210,7 +216,6 @@ test("configured Supabase: persist and remove synthetic lead", async ({
       !process.env.RATE_LIMIT_SECRET,
     "Live credentials are not configured",
   );
-  const { createClient } = await import("@supabase/supabase-js");
   const db = createClient(
     process.env.SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
@@ -219,6 +224,9 @@ test("configured Supabase: persist and remove synthetic lead", async ({
   const name = `Integration Test ${Date.now()}`;
   try {
     const res = await request.post("/api/leads", {
+      headers: {
+        "x-real-ip": `127.2.${randomInt(0, 256)}.${randomInt(1, 255)}`,
+      },
       data: {
         locale: "en",
         name,

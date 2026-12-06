@@ -8,88 +8,90 @@ const nl = {
     contact: "Contact",
     privacy: "Privacy",
   },
-  assess: "Vastgoed laten beoordelen",
+  assess: "Vraag een beoordeling aan",
   how: "Zo werkt het",
-  learn: "Meer over onze aanpak",
-  allProperties: "Bekijk alle vastgoedtypen",
+  learn: "Maak kennis met Huurbaken",
+  allProperties: "Welk vastgoed past bij ons?",
   menu: "Menu openen",
   close: "Menu sluiten",
   skip: "Naar de inhoud",
   language: "Taal kiezen",
   hero: {
-    eyebrow: "EEN NIEUW HOOFDSTUK VOOR UW VASTGOED",
-    title: "Uw verhuurde woning.",
-    italic: "Onze volgende stap.",
+    eyebrow: "RECHTSTREEKSE AANKOOP · DUITSLAND",
+    title: "Verhuurd vastgoed.",
+    italic: "Zonder omwegen.",
     description:
-      "Wilt u uw verhuurde woning verkopen? Huurbaken koopt residentieel vastgoed in Duitsland. Rechtstreeks, met aandacht voor uw situatie én uw huurders.",
-    footnote: "Vrijblijvend kennismaken. Zonder verkoopverplichting.",
+      "Huurbaken koopt verhuurd woonvastgoed in Duitsland. Van één appartement tot een heel woongebouw: rechtstreeks, met aandacht voor huurders en uw plannen.",
+    footnote: "Een eerste verkenning, zonder verkoopverplichting.",
     imageAlt:
-      "Licht, modern interieur met een open trap en natuurlijke materialen",
-    imageLabel: "Ruimte voor een nieuw perspectief",
-    imageSub: "Residentieel vastgoed · Duitsland",
+      "Karakteristiek woongebouw in Berlijn met een lichte gevel, balkons en klimplanten",
+    imageLabel: "Een nieuw hoofdstuk begint met helderheid.",
+    imageSub: "Voor eigenaren van verhuurd vastgoed",
+    scope: "APPARTEMENTEN · WOONHUIZEN · WOONGEBOUWEN",
   },
   trust: [
-    "Rechtstreeks contact",
-    "Ook in verhuurde staat",
-    "Aandacht voor huurders",
+    "Rechtstreeks met de koper",
+    "Bestaande huurcontracten welkom",
+    "U beslist over de volgende stap",
   ],
   intro: {
-    eyebrow: "EEN HELDERE KEUZE",
-    title: "Vastgoed verkopen.\nMet een goed gevoel.",
+    eyebrow: "VASTGOED VERKOPEN, MET OVERZICHT",
+    title: "Eenvoudig waar het kan.\nZorgvuldig waar het telt.",
     description:
-      "Een verhuurde woning verkopen vraagt om meer dan een koper. Het vraagt om inzicht, zorgvuldigheid en iemand die met u meedenkt. Daar begint onze aanpak.",
+      "U wilt weten waar u aan toe bent. Daarom begint onze aanpak met uw situatie, heldere vragen en één rechtstreeks gesprek. Zonder dat u eerst uw pand of uw plannen hoeft te veranderen.",
     cards: [
       {
-        title: "Direct, zonder omwegen",
-        text: "U spreekt rechtstreeks met de potentiële koper. Eén aanspreekpunt, heldere afspraken en korte lijnen.",
+        title: "Eén gesprekspartner",
+        text: "U spreekt met de potentiële koper zelf. Geen overdracht tussen bemiddelaars, maar duidelijkheid over wie er aan tafel zit.",
       },
       {
-        title: "Verhuurd is welkom",
-        text: "Een lopende huurovereenkomst is voor ons een uitgangspunt. U hoeft uw woning niet eerst leeg te maken.",
+        title: "Verkoop in verhuurde staat",
+        text: "Een bestaande huurovereenkomst hoort bij het pand. We nemen de verhuursituatie vanaf het begin mee in de beoordeling.",
       },
       {
-        title: "Uw situatie staat centraal",
-        text: "Van een eerste verkenning tot een mogelijke verkoop: we nemen de tijd om uw wensen te begrijpen.",
+        title: "Uw tempo, uw afweging",
+        text: "U verkent uw opties zonder verkoopverplichting. Een voorstel is een mogelijkheid om te overwegen, geen reden om te haasten.",
       },
     ],
   },
   properties: {
-    eyebrow: "UW VASTGOED, ONZE AANDACHT",
-    title: "Eén appartement of\neen heel nieuw hoofdstuk.",
+    eyebrow: "WAAR WE NAAR KIJKEN",
+    title: "Elk pand een eigen verhaal.\nElke eigenaar een eigen plan.",
     description:
-      "Elk pand heeft een eigen verhaal. We bekijken verschillende soorten verhuurd residentieel vastgoed in Duitsland.",
+      "Van één verhuurd appartement tot een complete portefeuille: we bekijken residentieel vastgoed in Duitsland op zijn eigen merites.",
     items: [
       {
         title: "Verhuurde appartementen",
         text: "Van een afzonderlijk appartement tot meerdere woningen binnen een complex. Ook met een lopende huurovereenkomst.",
-        tag: "Een waardevol vertrekpunt",
-        alt: "Lichte woonkamer met uitzicht op een groene tuin",
+        tag: "Eén woning, een gerichte aanpak",
+        alt: "Lichte residentiële gevel met ramen en balkons tegen een blauwe lucht",
       },
       {
         title: "Verhuurde woonhuizen",
         text: "Vrijstaande woningen, twee-onder-een-kapwoningen en rijwoningen die als woonruimte worden verhuurd.",
-        tag: "Ruimte voor mogelijkheden",
-        alt: "Moderne vrijstaande woning met een aangelegde tuin",
+        tag: "Een woonhuis met perspectief",
+        alt: "Traditioneel rood bakstenen woonhuis in Coesfeld tussen bomen en groen",
       },
       {
         title: "Woongebouwen",
         text: "Residentiële gebouwen met meerdere wooneenheden. We bekijken het pand en de verhuursituatie als geheel.",
-        tag: "Het grotere geheel",
-        alt: "Architectuur van een residentieel gebouw met meerdere verdiepingen",
+        tag: "Meerdere woningen, één gesprek",
+        alt: "Moderne woonarchitectuur in Berlijn met glazen balkons",
       },
       {
         title: "Vastgoedportefeuilles",
         text: "Meerdere residentiële panden in één traject bespreken. Met aandacht voor de samenhang én elk afzonderlijk object.",
-        tag: "Een samenhangende aanpak",
-        alt: "Woongebouw met verschillende appartementen",
+        tag: "Overzicht over het geheel",
+        alt: "Bakstenen woongebouw op een straathoek in Ratingen",
       },
     ],
+    discuss: "Bespreek dit type vastgoed",
   },
   process: {
-    eyebrow: "VAN EERSTE CONTACT TOT VOLGENDE STAP",
-    title: "Een duidelijk proces.\nEen persoonlijke aanpak.",
+    eyebrow: "EEN HELDERE ROUTE NAAR VERKOOP",
+    title: "Geen sprong in het diepe.\nEen stap die u overziet.",
     description:
-      "U houdt de regie. Wij brengen structuur, beantwoorden uw vragen en bespreken samen wat er mogelijk is.",
+      "Van de eerste gegevens tot een mogelijk aankoopvoorstel: u weet welke stap volgt en wanneer er een beslissing van u wordt gevraagd.",
     short: [
       {
         title: "Vertel ons over uw pand",
@@ -181,28 +183,28 @@ const nl = {
     ],
   },
   cta: {
-    eyebrow: "DE VOLGENDE STAP IS AAN U",
-    title: "Een nieuw perspectief\nvoor uw vastgoed.",
-    text: "Vertel ons over uw pand. We verkennen graag samen de mogelijkheden.",
-    note: "Persoonlijk. Zorgvuldig. Vrijblijvend.",
+    eyebrow: "UW VASTGOED. UW VOLGENDE STAP.",
+    title: "Laten we de mogelijkheden\nhelder krijgen.",
+    text: "Een paar gegevens over uw pand zijn genoeg om het gesprek te beginnen. Een verkoopbeslissing komt later.",
+    note: "Vrijblijvend · Rechtstreeks · Met aandacht",
   },
   contact: {
-    eyebrow: "LATEN WE KENNISMAKEN",
-    title: "Uw vastgoed.\nEen goed gesprek.",
+    eyebrow: "UW EERSTE STAP, VRIJBLIJVEND",
+    title: "Vertel ons over uw pand.\nWij beginnen met luisteren.",
     description:
-      "Deel hieronder de gegevens van uw pand. Een eerste kennismaking begint met een helder beeld van uw situatie.",
-    titleForm: "Vertel ons over uw vastgoed",
-    subtitle: "Velden met een * zijn verplicht.",
+      "Deel uw contact- en vastgoedgegevens voor een eerste beoordeling. U hoeft nog geen documenten klaar te hebben of een verkoopbeslissing te nemen.",
+    titleForm: "Uw vastgoed, in het kort",
+    subtitle: "Deel wat u al weet. Velden met een * zijn verplicht.",
     yourDetails: "Uw contactgegevens",
-    propertyDetails: "Uw vastgoed",
-    extra: "Nog iets dat we moeten weten?",
+    propertyDetails: "Het vastgoed dat u wilt bespreken",
+    extra: "Aanvullende informatie",
     name: "Volledige naam",
     email: "E-mailadres",
     phone: "Telefoonnummer",
     city: "Plaats van het vastgoed",
     type: "Type vastgoed",
     rental: "Verhuursituatie",
-    message: "Uw bericht",
+    message: "Wat wilt u ons meegeven?",
     size: "Oppervlakte (m²)",
     units: "Aantal wooneenheden",
     preferred: "Voorkeur voor contact",
@@ -217,7 +219,7 @@ const nl = {
     consent:
       "Ik heb de privacy-informatie gelezen en geef toestemming om mijn gegevens te verwerken voor deze aanvraag.",
     privacyLink: "Lees de privacy-informatie",
-    submit: "Verstuur uw aanvraag",
+    submit: "Verstuur mijn aanvraag",
     submitting: "Aanvraag versturen…",
     successTitle: "Uw aanvraag is ontvangen.",
     success:
@@ -234,13 +236,26 @@ const nl = {
     consentError: "Uw toestemming is nodig om de aanvraag te verwerken.",
     tooLong: "Deze tekst is te lang.",
     numberError: "Vul een positief geheel getal in.",
-    sideTitle: "Een helder begin",
+    sideTitle: "Wat gebeurt er daarna?",
     sideItems: [
-      "Rechtstreeks contact met de koper",
-      "Ruimte voor uw vragen en wensen",
-      "Geen verplichting om te verkopen",
+      "We bekijken uw gegevens en de verhuursituatie.",
+      "We nemen contact op via uw gekozen contactvoorkeur.",
+      "Samen bespreken we of een vervolgstap past.",
     ],
-    safety: "Uw gegevens worden alleen gebruikt voor uw aanvraag.",
+    safety: "Beveiligde verwerking. Alleen voor uw aanvraag.",
+    emailHelp: "Voor contact over uw aanvraag.",
+    phoneHelp: "Inclusief landcode, bijvoorbeeld +49.",
+    cityHelp: "De plaats waar het vastgoed in Duitsland ligt.",
+    extraHelp:
+      "Heeft u deze informatie niet bij de hand? U kunt dit overslaan.",
+    messageHelp:
+      "Bijvoorbeeld uw plannen, vragen of bijzonderheden van het pand.",
+    reassurance: "U zit nergens aan vast.",
+    reassuranceText:
+      "Een aanvraag is een eerste verkenning. Een aankoop, prijs of doorlooptijd staat niet vooraf vast.",
+    formLabel: "VRIJBLIJVENDE VASTGOEDBEOORDELING",
+    demoNote:
+      "Demonstratiewebsite: gebruik bij het testen alleen fictieve gegevens. Er volgt geen echte aankoop of opvolging.",
   },
   footer: {
     tagline: "Een helder baken.\nEen volgende stap.",
@@ -291,6 +306,49 @@ const nl = {
     contact: "Bespreek uw vastgoed",
     privacy: "Privacy-informatie",
   },
+  headerAssess: "Uw vastgoed bespreken",
+  optional: "Optioneel",
+  imageryNote: "Architectuur ter illustratie · geen eigen bezit",
+  trustLabels: [
+    "Korte lijnen",
+    "Een realistisch vertrekpunt",
+    "De regie blijft bij u",
+  ],
+  perspective: {
+    eyebrow: "AANDACHT VOOR HET GEHEEL",
+    title: "Een pand is meer\ndan een bezit.",
+    description:
+      "Het is ook een thuis, een verantwoordelijkheid en een deel van uw verhaal. Daarom kijken we verder dan de gevel.",
+    items: [
+      {
+        title: "Het vastgoed",
+        text: "Locatie, staat en de beschikbare documentatie.",
+      },
+      {
+        title: "De verhuursituatie",
+        text: "Bestaande overeenkomsten en het gebruik van het pand.",
+      },
+      {
+        title: "Uw plannen",
+        text: "Uw afwegingen, verwachtingen en gewenste vervolgstap.",
+      },
+    ],
+    photoAlt:
+      "Detail van de lichte gevel en groene klimplanten van een Berlijns woongebouw",
+  },
+  metaDescriptions: {
+    home: "Huurbaken koopt verhuurd woonvastgoed in Duitsland. Van één appartement tot een heel woongebouw: rechtstreeks, met aandacht voor huurders en uw plannen.",
+    process:
+      "Zo werkt het verkopen van verhuurd vastgoed aan Huurbaken: van uw eerste aanvraag tot een mogelijk voorstel. Helder, persoonlijk en vrijblijvend.",
+    properties:
+      "Bekijk welke verhuurde appartementen, woonhuizen, woongebouwen en residentiële portefeuilles in Duitsland Huurbaken in overweging neemt.",
+    about:
+      "Maak kennis met de aanpak achter Huurbaken: rechtstreeks contact, duidelijke verwachtingen en aandacht voor eigenaren en huurders.",
+    contact:
+      "Vraag vrijblijvend een eerste beoordeling aan van uw verhuurde vastgoed in Duitsland. Deel uw gegevens via het beveiligde formulier.",
+    privacy:
+      "Lees hoe deze fictieve Huurbaken-website omgaat met aanvraaggegevens, toestemming, veilige opslag en privacy.",
+  },
 };
 const en: typeof nl = {
   nav: {
@@ -303,86 +361,88 @@ const en: typeof nl = {
   },
   assess: "Get a property assessment",
   how: "How it works",
-  learn: "Discover our approach",
-  allProperties: "Explore all property types",
+  learn: "Get to know Huurbaken",
+  allProperties: "Explore the properties we consider",
   menu: "Open menu",
   close: "Close menu",
   skip: "Skip to content",
   language: "Choose language",
   hero: {
-    eyebrow: "A NEW CHAPTER FOR YOUR PROPERTY",
-    title: "Your rented property.",
-    italic: "Our next step.",
+    eyebrow: "DIRECT PROPERTY ACQUISITION · GERMANY",
+    title: "Rented property.",
+    italic: "A direct way forward.",
     description:
-      "Thinking of selling your rented property? Huurbaken buys residential real estate in Germany. Directly, with care for your circumstances and your tenants.",
-    footnote: "An open conversation. No obligation to sell.",
+      "Huurbaken buys rented residential property in Germany. From one apartment to an entire building: a direct conversation, with consideration for your tenants and your plans.",
+    footnote: "An initial conversation. No obligation to sell.",
     imageAlt:
-      "Bright contemporary interior with an open staircase and natural materials",
-    imageLabel: "Room for a fresh perspective",
-    imageSub: "Residential real estate · Germany",
+      "Characterful residential building in Berlin with a pale facade, balconies and climbing plants",
+    imageLabel: "A new chapter starts with clarity.",
+    imageSub: "For owners of rented residential property",
+    scope: "APARTMENTS · RENTAL HOUSES · RESIDENTIAL BUILDINGS",
   },
   trust: [
-    "A direct conversation",
-    "Tenanted properties welcome",
-    "Consideration for tenants",
+    "Speak directly with the buyer",
+    "Existing tenancies welcome",
+    "You decide what comes next",
   ],
   intro: {
-    eyebrow: "A CLEAR WAY FORWARD",
-    title: "Sell your property.\nFeel good about it.",
+    eyebrow: "A CLEARER VIEW OF YOUR SALE",
+    title: "Simple where it can be.\nCareful where it matters.",
     description:
-      "Selling a rented property takes more than finding a buyer. It takes understanding, care and someone who sees your perspective. That is where we begin.",
+      "You want to know where you stand. Our approach starts with your circumstances, clear questions and a direct conversation. You do not need to change your property or your plans before getting in touch.",
     cards: [
       {
-        title: "Direct, from the start",
-        text: "Speak directly with the potential buyer. One point of contact, clear agreements and straightforward conversations.",
+        title: "One point of contact",
+        text: "Speak with the potential buyer directly. A clear conversation with the people considering your property, without a chain of intermediaries.",
       },
       {
-        title: "Tenants are welcome",
-        text: "An existing tenancy is our starting point. There is no need to empty your property before getting in touch.",
+        title: "Sell with tenants in place",
+        text: "An existing tenancy is part of the property. We consider the rental arrangements from the very beginning of the assessment.",
       },
       {
-        title: "Built around your situation",
-        text: "From exploring your options to a potential sale, we take the time to understand what matters to you.",
+        title: "Your pace, your decision",
+        text: "Explore your options without committing to a sale. A proposal gives you something to consider, and room to make your own decision.",
       },
     ],
   },
   properties: {
-    eyebrow: "YOUR PROPERTY, OUR ATTENTION",
-    title: "One apartment or\na whole new chapter.",
+    eyebrow: "THE PROPERTIES WE CONSIDER",
+    title: "Every property has a story.\nEvery owner has a plan.",
     description:
-      "Every property has its own story. We consider a range of rented residential real estate across Germany.",
+      "From one rented apartment to a residential portfolio, we consider properties across Germany on their individual merits.",
     items: [
       {
         title: "Rented apartments",
         text: "From an individual apartment to several homes in one complex. Existing tenancies are welcome.",
-        tag: "A valuable starting point",
-        alt: "Bright living room overlooking a green garden",
+        tag: "One home, a focused approach",
+        alt: "Pale residential facade with windows and balconies beneath a blue sky",
       },
       {
         title: "Rental houses",
         text: "Detached homes, semi-detached houses and terraced properties rented for residential use.",
-        tag: "Room for possibility",
-        alt: "Contemporary detached house with a landscaped garden",
+        tag: "A house with possibilities",
+        alt: "Traditional red-brick house in Coesfeld surrounded by trees and greenery",
       },
       {
         title: "Residential buildings",
         text: "Buildings with multiple residential units. We look at the property and its rental arrangements as a whole.",
-        tag: "The bigger picture",
-        alt: "Architecture of a residential building with multiple floors",
+        tag: "Several homes, one conversation",
+        alt: "Modern residential architecture in Berlin with glass balconies",
       },
       {
         title: "Property portfolios",
         text: "Discuss several residential properties through one process, with attention to the whole and every individual asset.",
-        tag: "A considered approach",
-        alt: "Residential building with several apartments",
+        tag: "A view of the whole portfolio",
+        alt: "Brick residential building on a street corner in Ratingen",
       },
     ],
+    discuss: "Discuss this property type",
   },
   process: {
-    eyebrow: "FROM FIRST HELLO TO WHAT COMES NEXT",
-    title: "A clear process.\nA personal approach.",
+    eyebrow: "A CLEAR ROUTE THROUGH YOUR SALE",
+    title: "No leap into the unknown.\nA step you can see clearly.",
     description:
-      "You stay in control. We bring structure, answer your questions and explore the possibilities together.",
+      "From the first property details to a potential purchase proposal, understand what happens next and when a decision is yours to make.",
     short: [
       {
         title: "Tell us about your property",
@@ -474,28 +534,28 @@ const en: typeof nl = {
     ],
   },
   cta: {
-    eyebrow: "THE NEXT STEP IS YOURS",
-    title: "A fresh perspective\nfor your property.",
-    text: "Tell us about your property. We would be glad to explore the possibilities together.",
-    note: "Personal. Considered. Non-binding.",
+    eyebrow: "YOUR PROPERTY. YOUR NEXT STEP.",
+    title: "Let’s make the\npossibilities clearer.",
+    text: "A few details about your property are enough to start a conversation. The decision to sell comes later.",
+    note: "Non-binding · Direct · Considered",
   },
   contact: {
-    eyebrow: "LET’S START A CONVERSATION",
-    title: "Your property.\nA good conversation.",
+    eyebrow: "YOUR FIRST STEP, WITHOUT COMMITMENT",
+    title: "Tell us about your property.\nWe’ll start by listening.",
     description:
-      "Share your property details below. A useful first conversation starts with understanding your situation.",
-    titleForm: "Tell us about your property",
-    subtitle: "Fields marked * are required.",
+      "Share your contact and property details for an initial assessment. There is no need to prepare documents or decide on a sale before getting in touch.",
+    titleForm: "Your property, at a glance",
+    subtitle: "Share what you already know. Fields marked * are required.",
     yourDetails: "Your contact details",
-    propertyDetails: "Your property",
-    extra: "Anything else we should know?",
+    propertyDetails: "The property you would like to discuss",
+    extra: "Additional details",
     name: "Full name",
     email: "Email address",
     phone: "Phone number",
     city: "Property city",
     type: "Property type",
     rental: "Rental status",
-    message: "Your message",
+    message: "What would you like us to know?",
     size: "Approximate size (m²)",
     units: "Number of units",
     preferred: "Preferred contact method",
@@ -506,7 +566,7 @@ const en: typeof nl = {
     consent:
       "I have read the privacy information and consent to my details being processed for this enquiry.",
     privacyLink: "Read the privacy information",
-    submit: "Send your enquiry",
+    submit: "Send my enquiry",
     submitting: "Sending your enquiry…",
     successTitle: "Your enquiry has been received.",
     success:
@@ -523,13 +583,25 @@ const en: typeof nl = {
     consentError: "Your consent is required to process this enquiry.",
     tooLong: "This text is too long.",
     numberError: "Please enter a positive whole number.",
-    sideTitle: "A clear beginning",
+    sideTitle: "What happens next?",
     sideItems: [
-      "Direct contact with the buyer",
-      "Room for your questions and plans",
-      "No obligation to sell",
+      "We review your details and the rental arrangements.",
+      "We contact you using your preferred contact method.",
+      "Together, we discuss whether a next step makes sense.",
     ],
-    safety: "Your details are used only for your enquiry.",
+    safety: "Secure processing. Only for your enquiry.",
+    emailHelp: "Used to contact you about your enquiry.",
+    phoneHelp: "Include your country code, for example +49.",
+    cityHelp: "The city where your property in Germany is located.",
+    extraHelp: "Do not have this information to hand? You can leave it blank.",
+    messageHelp:
+      "For example, your plans, questions or anything specific to the property.",
+    reassurance: "There is no commitment to sell.",
+    reassuranceText:
+      "An enquiry is a first exploration. A purchase, price or timeline is not agreed in advance.",
+    formLabel: "NON-BINDING PROPERTY ASSESSMENT",
+    demoNote:
+      "Demonstration website: please use fictional details when testing. No real purchase or follow-up will take place.",
   },
   footer: {
     tagline: "A clear point of reference.\nA considered next step.",
@@ -579,6 +651,49 @@ const en: typeof nl = {
     about: "A personal approach to your property",
     contact: "Discuss your property",
     privacy: "Privacy information",
+  },
+  headerAssess: "Discuss your property",
+  optional: "Optional",
+  imageryNote: "Illustrative architecture · not owned by Huurbaken",
+  trustLabels: [
+    "A direct conversation",
+    "A realistic starting point",
+    "Your decision",
+  ],
+  perspective: {
+    eyebrow: "CONSIDERING THE WHOLE PICTURE",
+    title: "A property is more\nthan an asset.",
+    description:
+      "It is also a home, a responsibility and a part of your story. That is why we look beyond the facade.",
+    items: [
+      {
+        title: "The property",
+        text: "Its location, condition and available documentation.",
+      },
+      {
+        title: "The tenancy",
+        text: "Existing agreements and how the property is occupied.",
+      },
+      {
+        title: "Your plans",
+        text: "Your priorities, expectations and preferred next step.",
+      },
+    ],
+    photoAlt:
+      "Detail of a pale Berlin residential facade with green climbing plants",
+  },
+  metaDescriptions: {
+    home: "Huurbaken buys rented residential property in Germany. From one apartment to an entire building: a direct conversation, with consideration for your tenants and your plans.",
+    process:
+      "See how selling rented property to Huurbaken works, from your first enquiry to a potential proposal. Clear, personal and non-binding.",
+    properties:
+      "Explore the rented apartments, houses, residential buildings and property portfolios in Germany considered by Huurbaken.",
+    about:
+      "Discover the approach behind Huurbaken: direct conversations, clear expectations and consideration for owners and tenants.",
+    contact:
+      "Request a non-binding initial assessment of your rented property in Germany. Share your details through our secure enquiry form.",
+    privacy:
+      "Read how this fictional Huurbaken website handles enquiry information, consent, secure storage and privacy.",
   },
 };
 export const content: Record<Locale, typeof nl> = { nl, en };

@@ -5,13 +5,12 @@ import {
   House,
   Handshake,
   ShieldCheck,
-  Check,
   Plus,
-  MoveUpRight,
   Sprout,
 } from "lucide-react";
 import { content } from "@/lib/content";
 import { href, type Locale, type Page } from "@/lib/routes";
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -32,6 +31,74 @@ export function SectionHeading({
     </div>
   );
 }
+export function Hero({ locale }: { locale: Locale }) {
+  const d = content[locale];
+  return (
+    <section className="hero">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span />
+            {d.hero.eyebrow}
+          </p>
+          <h1>
+            {d.hero.title}
+            <em>{d.hero.italic}</em>
+          </h1>
+          <p className="hero-description">{d.hero.description}</p>
+          <div className="hero-buttons">
+            <Link className="button primary" href={href(locale, "contact")}>
+              {d.assess}
+            </Link>
+            <Link className="hero-secondary" href={href(locale, "process")}>
+              {d.how}
+            </Link>
+          </div>
+          <p className="hero-note">
+            <ShieldCheck size={17} strokeWidth={1.5} />
+            {d.hero.footnote}
+          </p>
+          <p className="hero-scope">{d.hero.scope}</p>
+        </div>
+        <figure className="hero-visual">
+          <Image
+            src="/images/berlin-residence.webp"
+            alt={d.hero.imageAlt}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 800px) 100vw, 48vw"
+            className="hero-image"
+          />
+          <div className="hero-seal" aria-hidden="true">
+            <Image src="/brand/mark-light.svg" alt="" width={48} height={48} />
+          </div>
+          <figcaption>
+            <span>{d.hero.imageSub}</span>
+            <strong>{d.hero.imageLabel}</strong>
+            <small>{d.imageryNote}</small>
+          </figcaption>
+          <span className="visual-outline" aria-hidden="true" />
+        </figure>
+      </div>
+    </section>
+  );
+}
+export function TrustStrip({ locale }: { locale: Locale }) {
+  const d = content[locale];
+  return (
+    <div className="trust-strip">
+      <div className="container">
+        {d.trust.map((text, i) => (
+          <div className="trust-item" key={text}>
+            <span className="trust-label">{d.trustLabels[i]}</span>
+            <strong>{text}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 export function Intro({ locale }: { locale: Locale }) {
   const d = content[locale];
   return (
@@ -46,9 +113,7 @@ export function Intro({ locale }: { locale: Locale }) {
             const Icon = [Handshake, House, Sprout][i];
             return (
               <article className="value-card" key={item.title}>
-                <span className="icon-tile">
-                  <Icon size={25} strokeWidth={1.3} />
-                </span>
+                <Icon size={31} strokeWidth={1.25} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>
@@ -60,10 +125,10 @@ export function Intro({ locale }: { locale: Locale }) {
   );
 }
 const images = [
-  "interior.jpg",
-  "house.jpg",
-  "apartments.jpg",
-  "apartments.jpg",
+  "residential-facade.webp",
+  "german-house.webp",
+  "berlin-balconies.webp",
+  "ratingen-residence.webp",
 ];
 export function Properties({
   locale,
@@ -98,16 +163,28 @@ export function Properties({
                   src={`/images/${images[i]}`}
                   alt={p.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  sizes={
+                    full
+                      ? "(max-width: 640px) 100vw, 50vw"
+                      : "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  }
                 />
-                <span className="property-category">
-                  {i === 0 ? <Building2 size={18} /> : <House size={18} />}
+                <span className="property-category" aria-hidden="true">
+                  {i === 0 ? (
+                    <Building2 size={20} strokeWidth={1.4} />
+                  ) : (
+                    <House size={20} strokeWidth={1.4} />
+                  )}
                 </span>
               </div>
               <div className="property-copy">
                 <p className="small-label">{p.tag}</p>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
+                <Link className="property-link" href={href(locale, "contact")}>
+                  {d.properties.discuss}
+                  <span className="link-line" />
+                </Link>
               </div>
             </article>
           ))}
@@ -129,36 +206,75 @@ export function Process({
       className={`section process-section ${full ? "process-full" : ""}`}
     >
       <div className="container">
-        <div className="section-top">
-          <SectionHeading
-            eyebrow={d.process.eyebrow}
-            title={d.process.title}
-            text={d.process.description}
-          />
-          {!full && (
+        {!full && (
+          <div className="section-top">
+            <SectionHeading
+              eyebrow={d.process.eyebrow}
+              title={d.process.title}
+              text={d.process.description}
+            />
             <Link className="text-link" href={href(locale, "process")}>
               {d.how}
               <span className="link-line" />
             </Link>
-          )}
-        </div>
-        <div className={full ? "journey-list" : "steps-grid"}>
+          </div>
+        )}
+        <ol className={full ? "journey-list" : "steps-grid"}>
           {(full ? d.process.steps : d.process.short).map((s, i) => (
-            <article className="step" key={s.title}>
-              <span className="step-number">0{i + 1}</span>
+            <li className="step" key={s.title}>
+              <span className="step-number" aria-hidden="true">
+                0{i + 1}
+              </span>
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
         {full && (
           <p className="process-note">
             <ShieldCheck size={20} />
             {d.process.note}
           </p>
         )}
+      </div>
+    </section>
+  );
+}
+export function AboutTeaser({ locale }: { locale: Locale }) {
+  const d = content[locale];
+  return (
+    <section className="perspective-section">
+      <div className="container perspective-grid">
+        <figure className="perspective-photo">
+          <Image
+            src="/images/berlin-residence.webp"
+            alt={d.perspective.photoAlt}
+            fill
+            sizes="(max-width:800px) 100vw, 45vw"
+          />
+          <figcaption>{d.imageryNote}</figcaption>
+        </figure>
+        <div className="perspective-copy">
+          <SectionHeading
+            eyebrow={d.perspective.eyebrow}
+            title={d.perspective.title}
+            text={d.perspective.description}
+          />
+          <dl className="considerations">
+            {d.perspective.items.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link className="text-link" href={href(locale, "about")}>
+            {d.learn}
+            <span className="link-line" />
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -184,7 +300,7 @@ export function FAQ({ locale }: { locale: Locale }) {
             <details key={item.q}>
               <summary>
                 {item.q}
-                <Plus size={18} />
+                <Plus size={20} strokeWidth={1.4} />
               </summary>
               <p>{item.a}</p>
             </details>
@@ -210,7 +326,9 @@ export function CTA({ locale }: { locale: Locale }) {
           </Link>
           <span>{d.cta.note}</span>
         </div>
-        <div className="cta-architecture" aria-hidden="true" />
+        <div className="cta-architecture" aria-hidden="true">
+          <Image src="/brand/mark-light.svg" alt="" fill sizes="400px" />
+        </div>
       </div>
     </section>
   );
@@ -222,12 +340,16 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="container">
         <div className="footer-top">
           <div>
-            <Link href={href(locale, "home")} aria-label="Huurbaken">
+            <Link
+              className="footer-logo"
+              href={href(locale, "home")}
+              aria-label="Huurbaken"
+            >
               <Image
                 src="/brand/logo.svg"
                 alt="HUURBAKEN"
-                width={230}
-                height={38}
+                width={235}
+                height={48}
               />
             </Link>
             <p className="footer-tagline">{d.footer.tagline}</p>
@@ -267,121 +389,5 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
     </footer>
-  );
-}
-export function Hero({ locale }: { locale: Locale }) {
-  const d = content[locale];
-  return (
-    <section className="hero">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span />
-            {d.hero.eyebrow}
-          </p>
-          <h1>
-            {d.hero.title}
-            <em>{d.hero.italic}</em>
-          </h1>
-          <p className="hero-description">{d.hero.description}</p>
-          <div className="hero-buttons">
-            <Link className="button primary" href={href(locale, "contact")}>
-              {d.assess}
-            </Link>
-            <Link className="button text-button" href={href(locale, "process")}>
-              <span className="play-icon" aria-hidden="true">
-                ▷
-              </span>
-              {d.how}
-            </Link>
-          </div>
-          <p className="hero-note">
-            <ShieldCheck size={16} />
-            {d.hero.footnote}
-          </p>
-          <div className="hero-bottom-line">
-            <span>HUURBAKEN</span>
-            <div />
-            <span>
-              {locale === "nl"
-                ? "VASTGOED MET PERSPECTIEF"
-                : "PROPERTY WITH PERSPECTIVE"}
-            </span>
-          </div>
-        </div>
-        <div className="hero-visual">
-          <Image
-            src="/images/architecture.jpg"
-            alt={d.hero.imageAlt}
-            fill
-            priority
-            sizes="(max-width: 800px) 100vw, 52vw"
-            className="hero-image"
-          />
-          <div className="image-coordinate" aria-hidden="true">
-            <span />
-            HUURBAKEN — RESIDENTIAL
-          </div>
-          <div className="image-label">
-            <span className="label-mark">
-              <House size={26} strokeWidth={1.2} />
-            </span>
-            <div>
-              <strong>{d.hero.imageLabel}</strong>
-              <span>{d.hero.imageSub}</span>
-            </div>
-            <MoveUpRight size={20} />
-          </div>
-          <span className="visual-outline" aria-hidden="true" />
-        </div>
-      </div>
-    </section>
-  );
-}
-export function TrustStrip({ locale }: { locale: Locale }) {
-  return (
-    <div className="trust-strip">
-      <div className="container">
-        {content[locale].trust.map((s) => (
-          <span key={s}>
-            <Check size={17} />
-            {s}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-export function AboutTeaser({ locale }: { locale: Locale }) {
-  const d = content[locale];
-  return (
-    <section className="section about-teaser">
-      <div className="container about-grid">
-        <div className="about-photo">
-          <Image
-            src="/images/house.jpg"
-            alt={d.properties.items[1].alt}
-            fill
-            sizes="(max-width: 800px) 100vw, 50vw"
-          />
-          <span className="photo-caption">
-            HUURBAKEN ·{" "}
-            {locale === "nl" ? "EEN NIEUW PERSPECTIEF" : "A FRESH PERSPECTIVE"}
-          </span>
-        </div>
-        <div className="about-copy">
-          <SectionHeading
-            eyebrow={d.about.eyebrow}
-            title={d.about.title}
-            text={d.about.description}
-          />
-          <p>{d.about.body}</p>
-          <Link className="text-link" href={href(locale, "about")}>
-            {d.learn}
-            <span className="link-line" />
-          </Link>
-        </div>
-      </div>
-    </section>
   );
 }

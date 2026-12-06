@@ -63,11 +63,23 @@ export function LeadForm({
     }
   }
   function field(name: string, label: string, type = "text", required = false) {
+    const helper =
+      name === "email"
+        ? d.emailHelp
+        : name === "phone"
+          ? d.phoneHelp
+          : name === "city"
+            ? d.cityHelp
+            : undefined;
     return (
       <div className="field">
         <label htmlFor={name}>
           {label}
-          {required ? " *" : ""}
+          {required ? (
+            " *"
+          ) : (
+            <span className="optional-label">{content[locale].optional}</span>
+          )}
         </label>
         <input
           id={name}
@@ -90,8 +102,19 @@ export function LeadForm({
                   : "off"
           }
           aria-invalid={!!errors[name]}
-          aria-describedby={errors[name] ? `${name}-error` : undefined}
+          aria-describedby={
+            ["email", "phone", "city"].includes(name)
+              ? `${name}-help${errors[name] ? ` ${name}-error` : ""}`
+              : errors[name]
+                ? `${name}-error`
+                : undefined
+          }
         />
+        {helper && (
+          <span className="field-help" id={`${name}-help`}>
+            {helper}
+          </span>
+        )}
         {errors[name] && (
           <span className="field-error" id={`${name}-error`}>
             {translated(errors[name])}
@@ -111,7 +134,11 @@ export function LeadForm({
       <div className="field">
         <label htmlFor={name}>
           {label}
-          {required ? " *" : ""}
+          {required ? (
+            " *"
+          ) : (
+            <span className="optional-label">{content[locale].optional}</span>
+          )}
         </label>
         <select
           id={name}
@@ -157,8 +184,11 @@ export function LeadForm({
     );
   return (
     <div className="lead-form-wrap">
-      <h2>{d.titleForm}</h2>
-      <p className="form-subtitle">{d.subtitle}</p>
+      <div className="form-intro">
+        <p className="eyebrow">{d.formLabel}</p>
+        <h2>{d.titleForm}</h2>
+        <p className="form-subtitle">{d.subtitle}</p>
+      </div>
       {!configured && (
         <div className="config-notice">
           <CircleAlert size={19} />
@@ -193,12 +223,18 @@ export function LeadForm({
               ["rented", "partial", "vacant"],
               true,
             )}
+          </div>
+        </fieldset>
+        <fieldset className="optional-section" disabled={state === "loading"}>
+          <legend>
+            {d.extra}
+            <span className="optional-label">{content[locale].optional}</span>
+          </legend>
+          <p className="extra-help">{d.extraHelp}</p>
+          <div className="form-grid">
             {field("size", d.size, "number")}
             {field("units", d.units, "number")}
           </div>
-        </fieldset>
-        <fieldset disabled={state === "loading"}>
-          <legend>{d.extra}</legend>
           <div className="field">
             <label htmlFor="message">{d.message}</label>
             <textarea
@@ -207,14 +243,19 @@ export function LeadForm({
               rows={4}
               maxLength={3000}
               aria-invalid={!!errors.message}
-              aria-describedby={errors.message ? "message-error" : undefined}
+              aria-describedby={`message-help${errors.message ? " message-error" : ""}`}
             />
+            <span id="message-help" className="field-help">
+              {d.messageHelp}
+            </span>
             {errors.message && (
               <span id="message-error" className="field-error">
                 {translated(errors.message)}
               </span>
             )}
           </div>
+        </fieldset>
+        <fieldset disabled={state === "loading"}>
           <div className="honeypot" aria-hidden="true">
             <label htmlFor="website">Website</label>
             <input
@@ -264,6 +305,7 @@ export function LeadForm({
           {d.safety}
         </p>
       </form>
+      <p className="form-demo-note">{d.demoNote}</p>
     </div>
   );
 }

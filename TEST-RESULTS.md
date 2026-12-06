@@ -1,6 +1,6 @@
 # Verification report
 
-Verified on 6 December 2026 using Node.js 22 and Chromium, against the local production server and the public HTTPS deployment.
+Verified on 6 December 2026 using Node.js 22 and Chromium, against the local production server and the public HTTPS deployment. The premium design upgrade retains the existing routes, lead API, Zod schema and database integration.
 
 ## Supabase
 
@@ -13,6 +13,17 @@ Verified on 6 December 2026 using Node.js 22 and Chromium, against the local pro
 - `claim_lead_attempt` is a security-definer function with `search_path=public`. Only the server role has execution access; anonymous and authenticated execution is denied.
 - A rate-limit verification transaction allowed attempts 1–5 and denied attempt 6, then rolled back the entire test.
 
+## Premium design verification
+
+- Replaced the roofline logo with an original architectural H and an outlined, portable wordmark; created navy/inverse signatures and standalone marks.
+- Replaced luxury-interior imagery with five locally hosted, source-attributed residential photographs; source license links are in README.md.
+- Reviewed desktop and mobile screenshots for first impression, typography, hero crop, section rhythm and contact-form structure.
+- Required and optional form information is separated; email/phone/city/message guidance is linked through accessible descriptions.
+- The mobile menu, same-page language switching, validation and exact translated success confirmations remain functional.
+- Dutch and English social previews, Apple touch icon, both favicons, page-specific metadata, canonical URLs and hreflang are included.
+- All six font files now use WOFF2; critical body/heading fonts are preloaded and the hero is eagerly loaded with high fetch priority. No formal Lighthouse score is claimed.
+- Decorative motion respects reduced-motion preferences. No testimonials, company statistics, staff or acquisition claims were fabricated.
+
 ## Environment and credential handling
 
 All four expected variables are configured in ignored `.env.local`: `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `RATE_LIMIT_SECRET`.
@@ -21,20 +32,20 @@ The existing Vercel project has the canonical origin and sensitive production cr
 
 ## Tests
 
-| Check                                                          | Result                                                                   |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| TypeScript                                                     | Passed                                                                   |
-| ESLint                                                         | Passed                                                                   |
-| Production build                                               | Passed locally and on Vercel                                             |
-| Existing navigation, responsive, form and accessibility checks | 21 passed                                                                |
-| Real Supabase API persistence                                  | Passed                                                                   |
-| Real Supabase browser persistence                              | Dutch and English passed                                                 |
-| Failed database inserts                                        | Dutch and English showed errors, retained input and never showed success |
-| Failed rate-limit RPC                                          | HTTP 503, no insert attempted                                            |
-| Rate-limited request                                           | HTTP 429, no insert attempted                                            |
-| Total distinct local browser checks                            | 28 passed across the main run and focused failure-test rerun             |
-| Responsive layouts                                             | No horizontal overflow at 360, 768, 1024, 1440 and 1920px                |
-| Accessibility                                                  | Axe WCAG 2 A/AA and 2.1 AA checks passed on 8 page/language combinations |
+| Check                                                          | Result                                                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| TypeScript                                                     | Passed                                                                                        |
+| ESLint                                                         | Passed                                                                                        |
+| Production build                                               | Passed locally and on Vercel                                                                  |
+| Existing navigation, responsive, form and accessibility checks | 21 passed                                                                                     |
+| Real Supabase API persistence                                  | Passed                                                                                        |
+| Real Supabase browser persistence                              | Dutch and English passed                                                                      |
+| Failed database inserts                                        | Dutch and English showed errors, retained input and never showed success                      |
+| Failed rate-limit RPC                                          | HTTP 503, no insert attempted                                                                 |
+| Rate-limited request                                           | HTTP 429, no insert attempted                                                                 |
+| Total distinct local browser checks                            | 28 passed in a complete run, including real Supabase persistence and all failure checks       |
+| Responsive layouts                                             | All 12 localized pages checked without horizontal overflow at 360, 768, 1024, 1440 and 1920px |
+| Accessibility                                                  | Axe WCAG 2 A/AA and 2.1 AA checks passed on 8 page/language combinations                      |
 
 The failure checks use the actual Next.js endpoint and form against an isolated HTTP backend that injects database failures. They do not change production credentials, take the live database offline, or represent a mock success as actual persistence.
 

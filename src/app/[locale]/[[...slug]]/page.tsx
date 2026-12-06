@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Check, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { content } from "@/lib/content";
 import { locales, resolvePage, href, siteUrl, type Locale } from "@/lib/routes";
 import { storageConfigured } from "@/lib/storage";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: `${d.meta[page]} | HUURBAKEN`,
-    description: d.hero.description,
+    description: d.metaDescriptions[page],
     alternates: {
       canonical: href(locale, page),
       languages: {
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       title: `${d.meta[page]} | HUURBAKEN`,
-      description: d.hero.description,
+      description: d.metaDescriptions[page],
       url: href(locale, page),
       siteName: "HUURBAKEN",
       locale: locale === "nl" ? "nl_NL" : "en_GB",
@@ -53,7 +53,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: "/opengraph-image.png",
+          url:
+            locale === "nl"
+              ? "/opengraph-image-nl.png"
+              : "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: "HUURBAKEN",
@@ -117,7 +120,7 @@ export default async function Page({ params }: Props) {
               <div className="container about-grid">
                 <div className="about-photo">
                   <Image
-                    src="/images/architecture.jpg"
+                    src="/images/berlin-residence.webp"
                     alt={d.hero.imageAlt}
                     fill
                     sizes="(max-width:800px) 100vw, 50vw"
@@ -164,22 +167,32 @@ export default async function Page({ params }: Props) {
                   <span className="icon-tile">
                     <ShieldCheck size={28} strokeWidth={1.3} />
                   </span>
+                  <p className="eyebrow">HUURBAKEN</p>
                   <h2>{d.contact.sideTitle}</h2>
-                  {d.contact.sideItems.map((item) => (
-                    <p className="aside-check" key={item}>
-                      <Check size={18} />
-                      {item}
-                    </p>
-                  ))}
+                  <ol className="contact-next">
+                    {d.contact.sideItems.map((item, i) => (
+                      <li key={item}>
+                        <span aria-hidden="true">{i + 1}</span>
+                        <p>{item}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="contact-reassurance">
+                    <ShieldCheck size={22} strokeWidth={1.4} />
+                    <div>
+                      <h3>{d.contact.reassurance}</h3>
+                      <p>{d.contact.reassuranceText}</p>
+                    </div>
+                  </div>
                   <div className="aside-photo">
                     <Image
-                      src="/images/interior.jpg"
+                      src="/images/residential-facade.webp"
                       alt={d.properties.items[0].alt}
                       fill
                       sizes="(max-width:800px) 90vw, 30vw"
                     />
                   </div>
-                  <p className="fiction-notice">{d.about.fiction}</p>
+                  <p className="fiction-notice">{d.contact.demoNote}</p>
                 </aside>
                 <LeadForm locale={locale} configured={storageConfigured()} />
               </div>

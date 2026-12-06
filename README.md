@@ -2,9 +2,37 @@
 
 A complete bilingual property acquisition website built for the Marstark Senior Web Developer — AI-Native Builder hiring challenge. HUURBAKEN is a fictional German company. No real acquisitions, staff, testimonials or business registrations are claimed.
 
+## Submission quick links
+
+- Live Dutch website: https://huurbaken-three.vercel.app/nl
+- Live English website: https://huurbaken-three.vercel.app/en
+- Source: https://github.com/Lihan37/huurbaken (private; grant reviewer access before submitting)
+- Navy SVG signature: `/public/brand/logo.svg`; inverse version: `/public/brand/logo-light.svg`
+- Standalone mark: `/public/brand/mark.svg`; favicons: `/public/favicon.svg` and `/public/favicon.ico`
+- Verification and deployment notes: `TEST-RESULTS.md`
+
+## Design and UX audit: implemented improvements
+
+| Finding                                                    | Implemented decision                                                                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Luxury interiors felt detached from rented German property | Berlin, Ratingen and Coesfeld residential exteriors, with explicit illustrative-image captions                                        |
+| The generic roofline mark lacked a distinctive silhouette  | Original two-facade H monogram; custom-spaced Manrope wordmark converted to portable vector paths                                     |
+| The opening was atmospheric but indirect                   | Explicit buying message, property categories, a clear assessment request and non-binding reassurance                                  |
+| Repeated card layouts weakened the editorial hierarchy     | Split architectural hero, structured trust strip, staggered property compositions, ordered process and deep-green perspective section |
+| The benefit copy repeated general statements               | Concrete distinctions: one buyer conversation, existing tenancies considered, owner controls the decision                             |
+| The assessment process was vague                           | Specific property, tenancy and owner priorities; five-stage detailed process remains available                                        |
+| The contact page did not explain the next interaction      | Visible three-step expectations, privacy reassurance and a separate demonstration disclosure                                          |
+| Optional form inputs competed with essential information   | Distinct optional-information panel and helper text linked through accessible descriptions                                            |
+| Display and mobile text scales were inconsistent           | Unified fluid heading scale, 16px body text, generous touch targets and consistent spacing                                            |
+| Font and image delivery could be leaner                    | Six self-hosted WOFF2 files, critical font preload, eager hero, responsive Next Image and local WebP assets                           |
+| Every page reused the hero metadata description            | Page-specific NL/EN descriptions and language-specific social artwork                                                                 |
+| Reviewer handoff needed to be quicker                      | Live links, asset list, documented palette/rationale, image provenance and verification report                                        |
+
+No claims of measured conversion uplift are made. These decisions improve clarity and reduce friction; no A/B test or conversion analytics were fabricated.
+
 ## Run locally
 
-Requires Node.js 22+ and npm. No paid services are required.
+Requires Node.js 22+ and npm. No paid services are required. The existing workspace is already configured; keep its `.env.local`. Copy the example only for a fresh checkout.
 
 ```sh
 npm ci
@@ -47,28 +75,34 @@ The language switch preserves the equivalent page. Unknown routes return a custo
 
 ## Brand system
 
-The name combines **huur** (rent) with **baken** (beacon or point of reference). The original architectural mark combines an H, a roofline and a continuous structural outline. Its quiet geometry reflects a clear path through a personal property decision.
+The name combines **huur** (rent) with **baken** (a beacon or point of reference). The **Open Baken** identity uses two opposing building facades joined by a central lintel to form an H. The open center suggests a clear route forward. Its solid silhouette stays legible at favicon size; the signature pairs it with a carefully spaced Manrope wordmark. The SVG wordmark uses outlined paths, so it does not depend on a viewer having the font installed.
 
-| Token          | Hex       | Use                                       |
-| -------------- | --------- | ----------------------------------------- |
-| Deep navy      | `#142A35` | Primary text, buttons, conversion section |
-| Warm off-white | `#F7F5F0` | Page background and inverse text          |
-| Muted sage     | `#86978B` | Brand accent and supporting architecture  |
-| Soft sandstone | `#D7C9B4` | Warm supporting color                     |
-| Copper         | `#B5815B` | Rules and small decorative accents        |
+| Token          | Hex       | Role                                               |
+| -------------- | --------- | -------------------------------------------------- |
+| Deep navy      | `#142A35` | Primary type, actions and final conversion section |
+| Warm off-white | `#F7F5F0` | Editorial canvas and inverse text                  |
+| Muted sage     | `#86978B` | Supporting brand color                             |
+| Soft sandstone | `#D7C9B4` | Warm accents and social typography                 |
+| Copper         | `#B5815B` | Fine rules and small decorative details            |
+| Forest         | `#263F38` | Owner/tenant perspective section                   |
+| Ink sage       | `#526B60` | Accessible sage text and supporting icons          |
 
-Darker sage derivatives are used for readable text. **Manrope** 400/500/600/700 is the interface/body face; **DM Serif Display** regular and italic provides editorial headings. Fonts are self-hosted with `font-display: swap`; their SIL Open Font Licenses are in `public/fonts/`.
+**Manrope** 400/500/600/700 is the interface and body face. **DM Serif Display** regular and italic provides the editorial headings. All six font files are self-hosted WOFF2, with `font-display: swap`; the regular body and heading faces are preloaded. Font licenses remain in `public/fonts/`. Body copy uses 16px; smaller sizes are reserved for labels and secondary metadata.
 
 Brand assets:
 
-- `public/brand/logo.svg`: navy horizontal signature
-- `public/brand/logo-light.svg`: off-white signature for dark backgrounds
-- `public/favicon.svg`: original architectural mark on navy
-- `public/favicon.ico`: 32px PNG-backed ICO fallback
-- `public/opengraph-image.png`: 1200 × 630 share image
-- `scripts/brand-assets.mjs`: reproducible ICO and Open Graph generation
+- `public/brand/logo.svg`: navy outlined signature
+- `public/brand/logo-light.svg`: off-white outlined signature
+- `public/brand/mark.svg` and `mark-light.svg`: standalone architectural H
+- `public/favicon.svg`: simplified mark on navy
+- `public/favicon.ico`: 32px ICO fallback
+- `public/apple-touch-icon.png`: 180px home-screen icon
+- `public/opengraph-image.png`: 1200 × 630 English social preview
+- `public/opengraph-image-nl.png`: matching Dutch social preview
+- `public/brand/social-type-en.svg` and `social-type-nl.svg`: outlined social typography sources
+- `scripts/brand-assets.mjs`: reproducible social previews, touch icon and ICO (`node scripts/brand-assets.mjs`)
 
-Keep clear space around the signature equal to the mark's inner doorway width. Preserve its aspect ratio; use the light version on dark backgrounds. No existing brand was copied.
+Preserve the signature’s aspect ratio. Keep clear space at least as wide as its central opening. Use the inverse signature on dark backgrounds. The identity and page compositions are original; no existing company’s identity, claims or website were copied.
 
 ## Lead storage setup
 
@@ -128,16 +162,17 @@ The website is deployed at https://huurbaken-three.vercel.app. The private sourc
 
 ## Media provenance
 
-The downloaded photographs are illustrative architecture, not claimed acquisitions or properties owned by HUURBAKEN. They are served from `public/images`, with no runtime hotlinks. Original download references:
+The photographs illustrate architectural types and atmosphere; they are not claimed acquisitions, inventory or property owned by HUURBAKEN. All are downloaded locally and optimized as WebP. The site uses responsive Next Image delivery, meaningful crops and explicit illustrative captions. There are no runtime stock-image hotlinks.
 
-| Local asset        | Unsplash source identifier         |
-| ------------------ | ---------------------------------- |
-| `architecture.jpg` | `photo-1600607687920-4e2a09cf159d` |
-| `house.jpg`        | `photo-1600585154340-be6161a56a0c` |
-| `apartments.jpg`   | `photo-1460317442991-0ec209397118` |
-| `interior.jpg`     | `photo-1600607687939-ce8a6c25118c` |
+| Local asset               | Photographer / source                                                                                          | Subject                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `berlin-residence.webp`   | [Dirk Le., Pexels](https://www.pexels.com/photo/berlin-residential-building-with-ivy-covered-facade-38853567/) | Characterful Berlin residential facade          |
+| `residential-facade.webp` | [Pawel Czerwinski, Unsplash](https://unsplash.com/photos/beige-apartment-building-facade-HruS4T_6hEw)          | Pale residential windows and balconies          |
+| `german-house.webp`       | [Sergej, Pexels](https://www.pexels.com/photo/charming-rural-house-in-coesfeld-germany-36650724/)              | Traditional house in Coesfeld, Germany          |
+| `berlin-balconies.webp`   | [János Csatlós, Pexels](https://www.pexels.com/photo/living-levels-apartment-building-in-berlin-20695815/)     | Contemporary Berlin residential architecture    |
+| `ratingen-residence.webp` | [Eugenia Pan’kiv, Unsplash](https://unsplash.com/photos/brick-apartment-building-on-a-cloudy-day-6DCoN0mcQiw)  | Brick residential building in Ratingen, Germany |
 
-Source URL format: `https://images.unsplash.com/{identifier}`. The [Unsplash license](https://unsplash.com/license) permits downloaded images to be used in commercial and noncommercial projects, subject to its restrictions. No endorsement or location claim is made. Font files originate from Google Fonts; bundled license files retain their copyright notices.
+The source pages identified these as free photographs when checked on 6 December 2026. Usage is governed by the [Pexels license](https://www.pexels.com/license/) and [Unsplash license](https://unsplash.com/license). No endorsement, tenant identity or ownership claim is implied. Google Fonts’ copyright and SIL Open Font License notices are bundled locally. No paid stock license or generated property photography is required.
 
 ## Current status and remaining steps
 
