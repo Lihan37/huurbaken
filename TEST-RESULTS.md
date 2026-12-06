@@ -26,16 +26,13 @@ The complete server-side Supabase integration, database schema, row-level securi
 
 ## Deployment status
 
-No remote repository or Vercel account/project was supplied. Git is initialized and source is committed locally. No push or deployment has been performed; no live HTTPS URL has been verified.
+The website is deployed at https://huurbaken-three.vercel.app. All 12 localized pages returned HTTP 200 over public HTTPS with the correct document language and canonical URLs. The sitemap, robots, actual HTTP 404 and honest HTTP 503 for unconfigured storage were also verified. Source is pushed to the private repository https://github.com/Lihan37/huurbaken, which is connected to Vercel for future deployments. The production origin and rate-limit secret are configured. Supabase access and setup remain pending.
 
-## Remaining manual steps
+## Remaining setup
 
-1. Create a free Supabase project; execute `supabase/schema.sql`.
-2. Configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and a random `RATE_LIMIT_SECRET` of at least 32 characters. Set `NEXT_PUBLIC_SITE_URL` to the intended HTTPS origin.
-3. Run the conditional persistence test against a disposable/test database and inspect the stored synthetic lead. Delete any remaining test records.
-4. Create a GitHub remote, add it as `origin` and push the local commits.
-5. Import the repository into Vercel as a Next.js project; add the environment variables and deploy.
-6. Verify the resulting HTTPS URL, NL/EN pages, metadata and one synthetic submission. If the final origin differs, update `NEXT_PUBLIC_SITE_URL` and redeploy.
-7. Before genuine business use, replace the fictional identity and finalize the responsible entity, privacy contact, retention policy and required business information.
+1. Connect the Supabase integration with access to Lihan's Org so a new `huurbaken` project can be created.
+2. Apply `supabase/schema.sql` to that project and configure the server-only Supabase URL and service-role key in local and Vercel environments.
+3. Run the conditional persistence test, redeploy with storage configured, then submit a synthetic lead through the public HTTPS form. Confirm the stored row and remove the test data.
+4. Before genuine business use, replace the fictional identity and finalize the responsible entity, privacy contact, retention policy and required business information.
 
 Cross-browser, screen-reader and real-device testing have not been performed. No real business claims, employees, registration details or acquisitions are presented. See README.md for the brand palette, font licensing, image provenance and detailed deployment commands.

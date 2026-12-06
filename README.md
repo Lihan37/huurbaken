@@ -123,7 +123,7 @@ Automated accessibility checks supplement manual review; they do not certify ful
 5. Deploy. Verify the actual HTTPS URL, both languages, metadata, mobile menu and one synthetic lead in Supabase. Remove the test lead afterward.
 6. Point `NEXT_PUBLIC_SITE_URL` to the final production origin and redeploy, so canonicals, sitemap and social URLs agree.
 
-No Vercel account, Supabase credentials or remote repository were supplied. Deployment is prepared, not performed. No verified live HTTPS URL exists yet.
+The website is deployed at https://huurbaken-three.vercel.app. The private source repository is https://github.com/Lihan37/huurbaken. Production origin and rate-limit secret are configured in Vercel. Supabase connection and successful live lead persistence remain pending; the form clearly reports unavailable storage until configured.
 
 ## Media provenance
 
@@ -140,4 +140,4 @@ Source URL format: `https://images.unsplash.com/{identifier}`. The [Unsplash lic
 
 ## Current status and remaining steps
 
-See `TEST-RESULTS.md` for the verified local results and limits. The complete source and assets are implemented. To activate persistent submissions, configure Supabase and the rate-limit secret. To publish, connect GitHub/Vercel and verify the returned HTTPS URL. Real business use also requires replacing the fictional company context and finalizing the privacy information.
+See `TEST-RESULTS.md` for the verified local results and limits. The complete source and assets are implemented, and the marketing site is live on Vercel. To activate persistent submissions, finish configuring Supabase and verify a synthetic lead. Real business use also requires replacing the fictional company context and finalizing the privacy information.
